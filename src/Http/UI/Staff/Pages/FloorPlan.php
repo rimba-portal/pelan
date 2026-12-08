@@ -18,6 +18,7 @@ use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Storage;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
 use Rimba\Floorplan\Models\Location;
 
@@ -156,7 +157,8 @@ class FloorPlan extends Page implements HasActions, HasSchemas, HasTable
     |--------------------------------------------------------------------------
     */
 
-    public function getSelectedLocationProperty(): ?Location
+    #[Computed]
+    public function selectedLocation(): ?Location
     {
         if (! $this->selectedLocationId) {
             return null;
@@ -173,7 +175,8 @@ class FloorPlan extends Page implements HasActions, HasSchemas, HasTable
     |--------------------------------------------------------------------------
     */
 
-    public function getFloorplanUrlProperty(): ?string
+    #[Computed]
+    public function floorplanUrl(): ?string
     {
         $path = data_get(
             $this->selectedLocation?->attributes,
