@@ -20,21 +20,18 @@ final class ListLocations extends ListRecords
 
             'with_floorplan' => Tab::make('With Floor Plan')
                 ->modifyQueryUsing(
-                    fn (Builder $query) => $query
-                        ->whereRaw('json_valid(attributes) = 1')
-                        ->whereRaw("json_extract(attributes, '$.floorplan_img') IS NOT NULL")
-                        ->whereRaw("json_extract(attributes, '$.floorplan_img') != ''")
+                    fn (Builder $query): Builder => $query
+                        ->whereNotNull('attributes->floorplan_img')
+                        ->where('attributes->floorplan_img', '!=', '')
                 ),
 
             'without_floorplan' => Tab::make('Without Floor Plan')
                 ->modifyQueryUsing(
-                    fn (Builder $query) => $query
+                    fn (Builder $query): Builder => $query
                         ->where(function (Builder $query): void {
                             $query
-                                ->whereNull('attributes')
-                                ->orWhereRaw('json_valid(attributes) = 0')
-                                ->orWhereRaw("json_extract(attributes, '$.floorplan_img') IS NULL")
-                                ->orWhereRaw("json_extract(attributes, '$.floorplan_img') = ''");
+                                ->whereNull('attributes->floorplan_img')
+                                ->orWhere('attributes->floorplan_img', '');
                         })
                 ),
         ];

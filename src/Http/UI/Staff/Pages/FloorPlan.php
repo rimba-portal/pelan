@@ -115,13 +115,8 @@ class FloorPlan extends Page implements HasActions, HasSchemas, HasTable
          * containing a floor plan.
          */
         $this->selectedLocationId = Location::query()
-            ->whereRaw('json_valid(attributes) = 1')
-            ->whereRaw(
-                "json_extract(attributes, '$.floorplan_img') IS NOT NULL"
-            )
-            ->whereRaw(
-                "json_extract(attributes, '$.floorplan_img') != ''"
-            )
+            ->whereNotNull('attributes->floorplan_img')
+            ->where('attributes->floorplan_img', '!=', '')
             ->orderBy('name')
             ->value('id');
 
@@ -308,13 +303,8 @@ class FloorPlan extends Page implements HasActions, HasSchemas, HasTable
         Builder $query,
     ): Builder {
         return $query
-            ->whereRaw('json_valid(attributes) = 1')
-            ->whereRaw(
-                "json_extract(attributes, '$.floorplan_img') IS NOT NULL"
-            )
-            ->whereRaw(
-                "json_extract(attributes, '$.floorplan_img') != ''"
-            );
+            ->whereNotNull('attributes->floorplan_img')
+            ->where('attributes->floorplan_img', '!=', '');
     }
 
     /*
